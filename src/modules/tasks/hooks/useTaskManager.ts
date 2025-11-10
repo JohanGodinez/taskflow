@@ -75,8 +75,6 @@ export const useTaskManager = () => {
     setDraggedFrom(null);
   };
   
-  const openNewTaskDialog = () => setNewTaskDialog(true);
-
   return {
     columns,
     newTaskDialog,
@@ -84,7 +82,6 @@ export const useTaskManager = () => {
     handleDragStart,
     handleDragOver,
     handleDrop,
-    openNewTaskDialog,
     isLoading,
     error,
   };

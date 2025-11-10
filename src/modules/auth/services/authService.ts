@@ -4,12 +4,14 @@ import { type AuthCredentials } from '../types';
 /**
  * Registra un nuevo usuario en Supabase.
  */
-export const signUp = async ({ name, email, password }: AuthCredentials) => {
+export const signUp = async ({ name, email, password, userName }: AuthCredentials) => {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: {
+        name: name,
+        user_name: userName,
         display_name: name,
       },
     },

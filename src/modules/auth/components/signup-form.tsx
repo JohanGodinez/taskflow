@@ -23,6 +23,7 @@ import { useAuthMutations } from "../hooks/useAuthMutations"
 const signupSchema = z
   .object({
     name: z.string().min(1, { message: "El nombre es obligatorio." }),
+    userName: z.string().min(1, { message: "El nombre de usuario es obligatorio." }),
     email: z.string().email({ message: "Por favor, introduce un email válido." }),
     password: z
       .string()
@@ -48,7 +49,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   })
 
   const onSubmit = (data: SignupFormValues) => {
-    registerMutation.mutate(data);
+    const { confirmPassword, ...credentials } = data
+    registerMutation.mutate(credentials)
   }
 
   return (
@@ -76,6 +78,20 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               {errors.name && (
                 <FieldDescription className='text-red-500'>
                   {errors.name.message}
+                </FieldDescription>
+              )}
+            </Field>
+            <Field>
+              <FieldLabel htmlFor='username'>Username</FieldLabel>
+              <Input
+                id='username'
+                type='text'
+                placeholder='johndoe'
+                {...register('userName')}
+              />
+              {errors.userName && (
+                <FieldDescription className='text-red-500'>
+                  {errors.userName.message}
                 </FieldDescription>
               )}
             </Field>

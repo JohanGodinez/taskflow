@@ -1,7 +1,5 @@
 import type React from 'react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
 import { type Column, type Task } from '../types';
 import { TaskCard } from './TaskCard';
 
@@ -10,7 +8,6 @@ interface TaskColumnProps {
   handleDragStart: (task: Task, columnId: string) => void;
   handleDragOver: (e: React.DragEvent) => void;
   handleDrop: (e: React.DragEvent, targetColumnId: string) => void;
-  openNewTaskDialog: () => void;
 }
 
 export const TaskColumn = ({
@@ -18,7 +15,6 @@ export const TaskColumn = ({
   handleDragStart,
   handleDragOver,
   handleDrop,
-  openNewTaskDialog,
 }: TaskColumnProps) => {
   return (
     <div className='bg-muted rounded-lg p-4'>
@@ -30,7 +26,7 @@ export const TaskColumn = ({
       </div>
 
       <div
-        className='min-h-[400px]'
+        className='min-h-[600px]'
         onDragOver={handleDragOver}
         onDrop={(e) => handleDrop(e, column.id)}
       >
@@ -42,15 +38,6 @@ export const TaskColumn = ({
             handleDragStart={handleDragStart}
           />
         ))}
-
-        <Button
-          variant='ghost'
-          className='w-full border-2 border-dashed border-gray-300 h-12 text-gray-500 hover:border-gray-400 hover:text-gray-600'
-          onClick={openNewTaskDialog}
-        >
-          <Plus className='h-4 w-4 mr-2' />
-          Agregar tarea
-        </Button>
       </div>
     </div>
   );
